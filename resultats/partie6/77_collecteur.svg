@@ -1,0 +1,163 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 690" width="1160" height="690" font-family="Arial,sans-serif" fill="#142F46">
+    <title>Virements reçus par wallet:W-COLLECTOR</title>
+    <rect width="1160" height="690" fill="#F5F8FA"/>
+    <text x="32" y="35" font-size="15" font-weight="bold" fill="#08796F">SAHLPAY   /   CONFORMITÉ   •   TRANSFERTS P2P</text>
+    <text x="32" y="76" font-size="32" font-weight="bold">Virements reçus par W-COLLECTOR</text>
+    <text x="32" y="108" font-size="17">Chaque flèche regroupe les virements d’un émetteur. Le nombre indique combien de virements il a effectués.</text>
+    <defs><marker id="p" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6 Z" fill="#07887B"/></marker></defs>
+<g><title>wallet:W-SENDER-00 · 30.00 MAD</title>
+        <path d="M256 145 L426 299.88" stroke="#07887B" stroke-width="1.6" marker-end="url(#p)"/>
+        <rect x="30" y="131" width="226" height="28" rx="6" fill="#DDEFEA"/>
+        <text x="40" y="150" font-size="15">W-SENDER-00</text>
+        <text x="242" y="150" text-anchor="end" font-weight="bold" font-size="16">3</text></g>
+<g><title>wallet:W-SENDER-01 · 33.00 MAD</title>
+        <path d="M904 145 L734 299.88" stroke="#07887B" stroke-width="1.6" marker-end="url(#p)"/>
+        <rect x="904" y="131" width="226" height="28" rx="6" fill="#DDEFEA"/>
+        <text x="914" y="150" font-size="15">W-SENDER-01</text>
+        <text x="1116" y="150" text-anchor="end" font-weight="bold" font-size="16">3</text></g>
+<g><title>wallet:W-SENDER-02 · 36.00 MAD</title>
+        <path d="M256 178 L426 311.76" stroke="#07887B" stroke-width="1.6" marker-end="url(#p)"/>
+        <rect x="30" y="164" width="226" height="28" rx="6" fill="#DDEFEA"/>
+        <text x="40" y="183" font-size="15">W-SENDER-02</text>
+        <text x="242" y="183" text-anchor="end" font-weight="bold" font-size="16">3</text></g>
+<g><title>wallet:W-SENDER-03 · 39.00 MAD</title>
+        <path d="M904 178 L734 311.76" stroke="#07887B" stroke-width="1.6" marker-end="url(#p)"/>
+        <rect x="904" y="164" width="226" height="28" rx="6" fill="#DDEFEA"/>
+        <text x="914" y="183" font-size="15">W-SENDER-03</text>
+        <text x="1116" y="183" text-anchor="end" font-weight="bold" font-size="16">3</text></g>
+<g><title>wallet:W-SENDER-04 · 42.00 MAD</title>
+        <path d="M256 211 L426 323.64" stroke="#07887B" stroke-width="1.6" marker-end="url(#p)"/>
+        <rect x="30" y="197" width="226" height="28" rx="6" fill="#DDEFEA"/>
+        <text x="40" y="216" font-size="15">W-SENDER-04</text>
+        <text x="242" y="216" text-anchor="end" font-weight="bold" font-size="16">3</text></g>
+<g><title>wallet:W-SENDER-05 · 45.00 MAD</title>
+        <path d="M904 211 L734 323.64" stroke="#07887B" stroke-width="1.6" marker-end="url(#p)"/>
+        <rect x="904" y="197" width="226" height="28" rx="6" fill="#DDEFEA"/>
+        <text x="914" y="216" font-size="15">W-SENDER-05</text>
+        <text x="1116" y="216" text-anchor="end" font-weight="bold" font-size="16">3</text></g>
+<g><title>wallet:W-SENDER-06 · 48.00 MAD</title>
+        <path d="M256 244 L426 335.52" stroke="#07887B" stroke-width="1.6" marker-end="url(#p)"/>
+        <rect x="30" y="230" width="226" height="28" rx="6" fill="#DDEFEA"/>
+        <text x="40" y="249" font-size="15">W-SENDER-06</text>
+        <text x="242" y="249" text-anchor="end" font-weight="bold" font-size="16">3</text></g>
+<g><title>wallet:W-SENDER-07 · 51.00 MAD</title>
+        <path d="M904 244 L734 335.52" stroke="#07887B" stroke-width="1.6" marker-end="url(#p)"/>
+        <rect x="904" y="230" width="226" height="28" rx="6" fill="#DDEFEA"/>
+        <text x="914" y="249" font-size="15">W-SENDER-07</text>
+        <text x="1116" y="249" text-anchor="end" font-weight="bold" font-size="16">3</text></g>
+<g><title>wallet:W-SENDER-08 · 54.00 MAD</title>
+        <path d="M256 277 L426 347.4" stroke="#07887B" stroke-width="1.6" marker-end="url(#p)"/>
+        <rect x="30" y="263" width="226" height="28" rx="6" fill="#DDEFEA"/>
+        <text x="40" y="282" font-size="15">W-SENDER-08</text>
+        <text x="242" y="282" text-anchor="end" font-weight="bold" font-size="16">3</text></g>
+<g><title>wallet:W-SENDER-09 · 57.00 MAD</title>
+        <path d="M904 277 L734 347.4" stroke="#07887B" stroke-width="1.6" marker-end="url(#p)"/>
+        <rect x="904" y="263" width="226" height="28" rx="6" fill="#DDEFEA"/>
+        <text x="914" y="282" font-size="15">W-SENDER-09</text>
+        <text x="1116" y="282" text-anchor="end" font-weight="bold" font-size="16">3</text></g>
+<g><title>wallet:W-SENDER-10 · 30.00 MAD</title>
+        <path d="M256 310 L426 359.28" stroke="#07887B" stroke-width="1.6" marker-end="url(#p)"/>
+        <rect x="30" y="296" width="226" height="28" rx="6" fill="#DDEFEA"/>
+        <text x="40" y="315" font-size="15">W-SENDER-10</text>
+        <text x="242" y="315" text-anchor="end" font-weight="bold" font-size="16">3</text></g>
+<g><title>wallet:W-SENDER-11 · 33.00 MAD</title>
+        <path d="M904 310 L734 359.28" stroke="#07887B" stroke-width="1.6" marker-end="url(#p)"/>
+        <rect x="904" y="296" width="226" height="28" rx="6" fill="#DDEFEA"/>
+        <text x="914" y="315" font-size="15">W-SENDER-11</text>
+        <text x="1116" y="315" text-anchor="end" font-weight="bold" font-size="16">3</text></g>
+<g><title>wallet:W-SENDER-12 · 36.00 MAD</title>
+        <path d="M256 343 L426 371.16" stroke="#07887B" stroke-width="1.6" marker-end="url(#p)"/>
+        <rect x="30" y="329" width="226" height="28" rx="6" fill="#DDEFEA"/>
+        <text x="40" y="348" font-size="15">W-SENDER-12</text>
+        <text x="242" y="348" text-anchor="end" font-weight="bold" font-size="16">3</text></g>
+<g><title>wallet:W-SENDER-13 · 39.00 MAD</title>
+        <path d="M904 343 L734 371.16" stroke="#07887B" stroke-width="1.6" marker-end="url(#p)"/>
+        <rect x="904" y="329" width="226" height="28" rx="6" fill="#DDEFEA"/>
+        <text x="914" y="348" font-size="15">W-SENDER-13</text>
+        <text x="1116" y="348" text-anchor="end" font-weight="bold" font-size="16">3</text></g>
+<g><title>wallet:W-SENDER-14 · 42.00 MAD</title>
+        <path d="M256 376 L426 383.04" stroke="#07887B" stroke-width="1.6" marker-end="url(#p)"/>
+        <rect x="30" y="362" width="226" height="28" rx="6" fill="#DDEFEA"/>
+        <text x="40" y="381" font-size="15">W-SENDER-14</text>
+        <text x="242" y="381" text-anchor="end" font-weight="bold" font-size="16">3</text></g>
+<g><title>wallet:W-SENDER-15 · 45.00 MAD</title>
+        <path d="M904 376 L734 383.04" stroke="#07887B" stroke-width="1.6" marker-end="url(#p)"/>
+        <rect x="904" y="362" width="226" height="28" rx="6" fill="#DDEFEA"/>
+        <text x="914" y="381" font-size="15">W-SENDER-15</text>
+        <text x="1116" y="381" text-anchor="end" font-weight="bold" font-size="16">3</text></g>
+<g><title>wallet:W-SENDER-16 · 48.00 MAD</title>
+        <path d="M256 409 L426 394.92" stroke="#07887B" stroke-width="1.6" marker-end="url(#p)"/>
+        <rect x="30" y="395" width="226" height="28" rx="6" fill="#DDEFEA"/>
+        <text x="40" y="414" font-size="15">W-SENDER-16</text>
+        <text x="242" y="414" text-anchor="end" font-weight="bold" font-size="16">3</text></g>
+<g><title>wallet:W-SENDER-17 · 34.00 MAD</title>
+        <path d="M904 409 L734 394.92" stroke="#07887B" stroke-width="1.6" marker-end="url(#p)"/>
+        <rect x="904" y="395" width="226" height="28" rx="6" fill="#DDEFEA"/>
+        <text x="914" y="414" font-size="15">W-SENDER-17</text>
+        <text x="1116" y="414" text-anchor="end" font-weight="bold" font-size="16">2</text></g>
+<g><title>wallet:W-SENDER-18 · 36.00 MAD</title>
+        <path d="M256 442 L426 406.8" stroke="#07887B" stroke-width="1.6" marker-end="url(#p)"/>
+        <rect x="30" y="428" width="226" height="28" rx="6" fill="#DDEFEA"/>
+        <text x="40" y="447" font-size="15">W-SENDER-18</text>
+        <text x="242" y="447" text-anchor="end" font-weight="bold" font-size="16">2</text></g>
+<g><title>wallet:W-SENDER-19 · 38.00 MAD</title>
+        <path d="M904 442 L734 406.8" stroke="#07887B" stroke-width="1.6" marker-end="url(#p)"/>
+        <rect x="904" y="428" width="226" height="28" rx="6" fill="#DDEFEA"/>
+        <text x="914" y="447" font-size="15">W-SENDER-19</text>
+        <text x="1116" y="447" text-anchor="end" font-weight="bold" font-size="16">2</text></g>
+<g><title>wallet:W-SENDER-20 · 20.00 MAD</title>
+        <path d="M256 475 L426 418.68" stroke="#07887B" stroke-width="1.6" marker-end="url(#p)"/>
+        <rect x="30" y="461" width="226" height="28" rx="6" fill="#DDEFEA"/>
+        <text x="40" y="480" font-size="15">W-SENDER-20</text>
+        <text x="242" y="480" text-anchor="end" font-weight="bold" font-size="16">2</text></g>
+<g><title>wallet:W-SENDER-21 · 22.00 MAD</title>
+        <path d="M904 475 L734 418.68" stroke="#07887B" stroke-width="1.6" marker-end="url(#p)"/>
+        <rect x="904" y="461" width="226" height="28" rx="6" fill="#DDEFEA"/>
+        <text x="914" y="480" font-size="15">W-SENDER-21</text>
+        <text x="1116" y="480" text-anchor="end" font-weight="bold" font-size="16">2</text></g>
+<g><title>wallet:W-SENDER-22 · 24.00 MAD</title>
+        <path d="M256 508 L426 430.56" stroke="#07887B" stroke-width="1.6" marker-end="url(#p)"/>
+        <rect x="30" y="494" width="226" height="28" rx="6" fill="#DDEFEA"/>
+        <text x="40" y="513" font-size="15">W-SENDER-22</text>
+        <text x="242" y="513" text-anchor="end" font-weight="bold" font-size="16">2</text></g>
+<g><title>wallet:W-SENDER-23 · 26.00 MAD</title>
+        <path d="M904 508 L734 430.56" stroke="#07887B" stroke-width="1.6" marker-end="url(#p)"/>
+        <rect x="904" y="494" width="226" height="28" rx="6" fill="#DDEFEA"/>
+        <text x="914" y="513" font-size="15">W-SENDER-23</text>
+        <text x="1116" y="513" text-anchor="end" font-weight="bold" font-size="16">2</text></g>
+<g><title>wallet:W-SENDER-24 · 28.00 MAD</title>
+        <path d="M256 541 L426 442.44" stroke="#07887B" stroke-width="1.6" marker-end="url(#p)"/>
+        <rect x="30" y="527" width="226" height="28" rx="6" fill="#DDEFEA"/>
+        <text x="40" y="546" font-size="15">W-SENDER-24</text>
+        <text x="242" y="546" text-anchor="end" font-weight="bold" font-size="16">2</text></g>
+<g><title>wallet:W-SENDER-25 · 30.00 MAD</title>
+        <path d="M904 541 L734 442.44" stroke="#07887B" stroke-width="1.6" marker-end="url(#p)"/>
+        <rect x="904" y="527" width="226" height="28" rx="6" fill="#DDEFEA"/>
+        <text x="914" y="546" font-size="15">W-SENDER-25</text>
+        <text x="1116" y="546" text-anchor="end" font-weight="bold" font-size="16">2</text></g>
+<g><title>wallet:W-SENDER-26 · 32.00 MAD</title>
+        <path d="M256 574 L426 454.32" stroke="#07887B" stroke-width="1.6" marker-end="url(#p)"/>
+        <rect x="30" y="560" width="226" height="28" rx="6" fill="#DDEFEA"/>
+        <text x="40" y="579" font-size="15">W-SENDER-26</text>
+        <text x="242" y="579" text-anchor="end" font-weight="bold" font-size="16">2</text></g>
+<g><title>wallet:W-SENDER-27 · 34.00 MAD</title>
+        <path d="M904 574 L734 454.32" stroke="#07887B" stroke-width="1.6" marker-end="url(#p)"/>
+        <rect x="904" y="560" width="226" height="28" rx="6" fill="#DDEFEA"/>
+        <text x="914" y="579" font-size="15">W-SENDER-27</text>
+        <text x="1116" y="579" text-anchor="end" font-weight="bold" font-size="16">2</text></g>
+<g><title>wallet:W-SENDER-28 · 36.00 MAD</title>
+        <path d="M256 607 L426 466.2" stroke="#07887B" stroke-width="1.6" marker-end="url(#p)"/>
+        <rect x="30" y="593" width="226" height="28" rx="6" fill="#DDEFEA"/>
+        <text x="40" y="612" font-size="15">W-SENDER-28</text>
+        <text x="242" y="612" text-anchor="end" font-weight="bold" font-size="16">2</text></g>
+<g><title>wallet:W-SENDER-29 · 38.00 MAD</title>
+        <path d="M904 607 L734 466.2" stroke="#07887B" stroke-width="1.6" marker-end="url(#p)"/>
+        <rect x="904" y="593" width="226" height="28" rx="6" fill="#DDEFEA"/>
+        <text x="914" y="612" font-size="15">W-SENDER-29</text>
+        <text x="1116" y="612" text-anchor="end" font-weight="bold" font-size="16">2</text></g>
+<rect x="430" y="277" width="300" height="220" rx="18" fill="#14344D"/>
+<text x="580" y="330" text-anchor="middle" fill="white" font-size="24" font-weight="bold">W-COLLECTOR</text>
+<text x="580" y="379" text-anchor="middle" fill="white" font-size="22" font-weight="bold">30 émetteurs</text>
+<text x="580" y="417" text-anchor="middle" fill="white" font-size="22" font-weight="bold">77 virements</text>
+<text x="580" y="464" text-anchor="middle" fill="white" font-size="25" font-weight="bold">1106.00 MAD</text>
+<text x="30" y="670" font-size="15">Source : transactions COMPLETED agrégées par paire de comptes. Ce signal nécessite une vérification.</text></svg>

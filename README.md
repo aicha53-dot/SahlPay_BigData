@@ -1,15 +1,21 @@
-# SahlPay.ma — Écosystème Big Data 2 | Jalon 1
+# SahlPay.ma — Écosystème Big Data 2
 
-Aicha EL BEKALI · Malak ACHARI — EMSI, 5e année, 2026–2027. Échéance : 22/11/2026.
+Aicha EL BEKALI et Malak ACHARI · EMSI · 5e année · 2026–2027
 
-## Périmètre et état
-Les parties 1 (infrastructure), 2 (RDD) et 3 (DataFrames/SQL) ont été exécutées et validées sur le cluster local le 21/11/2026. Ce dossier consolide les scripts et corrections de configuration utilisés. Les preuves et mesures sont dans `captures/`, `results/` et `rapport/`. Le dossier consolidé n'a pas lui-même été redéployé dans un environnement vierge. Les parties 4–6 sont hors périmètre (20/12/2026).
+Le projet traite des paiements marchands (P2M) et des transferts entre portefeuilles (P2P). Le générateur synthétique du binôme produit un historique en fichiers et un flux Kafka. Les commandes ci-dessous s'exécutent depuis la racine du dépôt dans PowerShell.
 
-Le générateur officiel et son référentiel n'ont pas été retrouvés au moment des essais : `producer.py` est notre substitut synthétique déterministe (seed 42), mode fichier uniquement. Il produit 50 000 événements dont 1 000 copies, 2 500 événements originaux retardés (ordre de livraison simulé), 300 commerçants et une vérité terrain pour les scénarios injectés. Si les fichiers officiels sont récupérés, les remplacer et recalculer les résultats. Le mode Kafka du générateur et l'évaluation des anomalies restent à réaliser au jalon 2.
+| Étape | Entrée | Sortie |
+|---|---|---|
+| 1 à 3 | Fichiers historiques dans MinIO | Analyses RDD et SQL, Silver historique |
+| 4 | Kafka, topic `transactions` | Bronze JSON et indicateurs console |
+| 5 | Kafka et référentiel commerçants | Silver Parquet, fenêtres et KPI Gold Delta |
+| 6 | Silver, opérations COMPLETED | Modèle du graphe, motifs, PageRank et alertes |
+
+Les chemins de démarrage initial supposent des volumes vierges. Pour consulter les résultats existants, passer directement à la section « Résultats du jalon 2 ». Une nouvelle production Kafka ajoute des événements. Une nouvelle exécution des graphes remplace les sorties analytiques précédentes.
 
 ## Architecture et versions
 `producer.py -> JSONL -> MinIO Bronze -> Spark RDD / DataFrames / SQL -> MinIO Silver Parquet`
-Kafka KRaft est prêt pour le deuxième jalon. Spark Standalone 3.5.7, Scala 2.12, Java 17 (17.0.16 observé), Python 3.10 dans Jupyter, PySpark 3.5.7, JupyterLab 4.4.9, Kafka 3.9.1, MinIO RELEASE.2025-09-07T16-13-09Z (binaire vérifié SHA-256), Hadoop client 3.3.4, hadoop-aws 3.3.4 et aws-java-sdk-bundle 1.12.262. Deux Workers, chacun 1 cœur / 1 Gio, Executors 768 Mio / 1 cœur. Déploiement local pédagogique (pas de haute disponibilité matérielle, broker unique, services HTTP en boucle locale ; Jupyter sans token, à ne pas exposer).
+Spark Standalone 3.5.7, Scala 2.12, Java 17 (17.0.16 observé), Python 3.10 dans Jupyter, PySpark 3.5.7, JupyterLab 4.4.9, Kafka 3.9.1, MinIO RELEASE.2025-09-07T16-13-09Z (binaire vérifié SHA-256), Hadoop client 3.3.4, hadoop-aws 3.3.4 et aws-java-sdk-bundle 1.12.262. Deux Workers, chacun 1 cœur / 1 Gio, Executors 768 Mio / 1 cœur. Déploiement local pédagogique (pas de haute disponibilité matérielle, broker unique, services HTTP en boucle locale ; Jupyter sans token, à ne pas exposer).
 
 ## Reproduction sous Windows PowerShell
 Depuis le dossier du projet. Docker Desktop doit utiliser les conteneurs Linux. Ne pas écraser un `.env` existant.
@@ -30,7 +36,7 @@ docker compose ps
 
 Attendre le démarrage du broker ; vérifier `docker compose logs --tail=30 kafka`. L'image MinIO est construite localement, car le pull Quay a échoué. Le Dockerfile Jupyter corrige le HOME `/nonexistent` de l'utilisateur spark. La commande d'initialisation Kafka corrige son accès refusé au répertoire KRaft.
 
-- Spark Master : http://localhost:8080 (2 Workers ALIVE).
+- Spark Master : utiliser `docker compose port spark-master 8080` pour lire le port publié (18080 sur le poste de démonstration, 2 Workers ALIVE).
 - MinIO : http://localhost:9001 (identifiants `.env`, créer le bucket privé `lake` s'il manque).
 - JupyterLab : http://localhost:8888.
 - Spark UI d'application : http://localhost:4040 pendant l'exécution.
@@ -81,6 +87,85 @@ Les jobs utilisent les deux cœurs ; lancer les applications l'une après l'autr
 
 Les agrégats batch de référence conservent les doublons et incluent P2M/P2P COMPLETED ; ce ne sont pas des recettes nettes après annulation. Silver conserve tous les statuts, valide les champs, enrichit et dédoublonne sur `(tx_id,status)`. La réécriture en mode overwrite concerne uniquement le chemin Silver historique. Dataset typé comparé théoriquement, pas benchmarké.
 
+## Jalon 2 — dépendances
+
+Le Dockerfile Jupyter installe NumPy 1.26.4 et graphframes-py 0.12.3. Spark fournit PySpark et GraphX. Le premier lancement des commandes avec `--packages` nécessite un accès à Maven pour le connecteur Kafka, Delta Lake et GraphFrames. Les JAR S3A sont ceux téléchargés ci-dessus. Sur le poste hôte, utiliser un environnement Python activé pour le producteur Kafka.
+
+```powershell
+python -m pip install confluent-kafka
+python -m pip show confluent-kafka
+docker compose exec jupyter python3 -c "import numpy, pyspark.ml; from graphframes import GraphFrame"
+```
+
+### Préparer la session PowerShell
+
+Conserver ces variables dans le terminal qui exécute Spark. Lancer un seul traitement Spark à la fois avec les deux workers disponibles.
+
+```powershell
+$jars = '/workspace/jars/hadoop-aws-3.3.4.jar,/workspace/jars/aws-java-sdk-bundle-1.12.262.jar'
+$kafka = 'org.apache.spark:spark-sql-kafka-0-10_2.12:3.5.7'
+$delta = 'io.delta:delta-spark_2.12:3.2.1'
+$gf = 'io.graphframes:graphframes-spark3_2.12:0.12.3'
+$submit = '/opt/spark/bin/spark-submit'
+```
+
+### Partie 4 — ingestion
+
+Vérifier que le topic existe et que le référentiel des 300 commerçants est présent dans `lake/bronze/reference/merchants.json`. Dans un deuxième terminal, depuis la racine avec le même environnement Python activé, lancer le producteur. Cette commande d'exemple ajoute 2 400 événements à un débit cible de 20 événements par seconde.
+
+```powershell
+python producer.py --mode kafka --rate 20 --n 2400
+```
+
+Dans le premier terminal, pendant la production, démarrer le flux. Observer plusieurs micro-lots puis arrêter avec Ctrl+C. Après la fin de la production, utiliser la seconde commande pour rattraper le stock restant. Pour un essai uniquement en mode borné, lancer directement la seconde commande après la production.
+
+```powershell
+docker compose exec jupyter $submit --packages $kafka --jars $jars /workspace/src/partie4/streaming_kafka.py
+docker compose exec -T jupyter $submit --packages $kafka --jars $jars /workspace/src/partie4/streaming_kafka.py --once
+```
+
+### Partie 5 — Silver, fenêtres et Gold
+
+Silver relit Kafka avec son propre checkpoint. Les fenêtres et Delta s'appuient sur les fichiers Silver. Attendre la fin de chaque commande.
+
+```powershell
+docker compose exec -T jupyter $submit --packages $kafka --jars $jars /workspace/src/partie5/pipeline_silver.py --once
+docker compose exec -T jupyter $submit --jars $jars /workspace/src/partie5/fenetres.py
+docker compose exec -T jupyter $submit --packages $delta --jars $jars /workspace/src/partie5/gold_delta.py
+```
+
+**Reprise facultative.** Après la fin de Silver, relever le nombre de clés et le dernier fichier numérique de `lake/checkpoints/partie5/silver/offsets/` correspondant à un lot validé dans `commits/`. Pendant l'arrêt, relancer le producteur borné de la partie 4 pendant environ deux minutes. Relever les offsets Kafka, puis relancer Silver avec la même commande et le même checkpoint. Comparer chaque partition, les entrées, les rejets et les clés nouvelles. Actualiser ensuite Bronze, les fenêtres et Gold si l'on veut inclure ces données dans toutes les couches.
+
+```powershell
+docker compose exec kafka /opt/kafka/bin/kafka-get-offsets.sh --bootstrap-server kafka:19092 --topic transactions
+docker compose exec kafka /opt/kafka/bin/kafka-consumer-groups.sh --bootstrap-server kafka:19092 --describe --all-groups
+```
+
+Un affichage vide des groupes après arrêt est possible. Pour cette application, la progression est conservée dans les checkpoints Spark. La source Kafka doit encore contenir les offsets nécessaires. Conserver ensemble les checkpoints et les sorties correspondantes. Le sink console ne permet pas de dédupliquer un affichage rejoué.
+
+### Partie 6 — graphes
+
+Conserver le même instantané Silver pendant les quatre traitements. GraphX utilise les arêtes P2P agrégées et tous les comptes, y compris ceux de degré zéro. Le script Scala compare les degrés entrants, sortants et totaux aux exports GraphFrames.
+
+```powershell
+docker compose exec -T jupyter $submit --packages $gf --jars $jars /workspace/src/partie6/graphe_silver.py
+docker compose exec -T jupyter $submit --packages $gf --jars $jars /workspace/src/partie6/motifs_graphframes.py
+docker compose exec -T jupyter bash -c '/opt/spark/bin/spark-shell --master spark://spark-master:7077 --conf spark.driver.host=jupyter --conf spark.driver.bindAddress=0.0.0.0 --conf spark.executor.cores=1 --conf spark.executor.memory=768m --conf spark.cores.max=2 --conf spark.sql.shuffle.partitions=2 --conf spark.ui.showConsoleProgress=false --jars /workspace/jars/hadoop-aws-3.3.4.jar,/workspace/jars/aws-java-sdk-bundle-1.12.262.jar -i /workspace/src/partie6/analyse_graphx.scala < /dev/null'
+docker compose exec -T jupyter $submit --jars $jars /workspace/src/partie6/restitution_graphes.py
+Start-Process .\resultats\partie6\77_collecteur.svg
+```
+
+## Résultats du jalon 2
+
+Les valeurs suivantes décrivent l'exécution du 19 décembre 2026. Le nombre de messages déjà présents, les horodatages, les doublons et les relances influencent les résultats. Un essai de 2 400 événements seul produit des volumes différents.
+
+- Reprise Silver sur trois partitions de 5 415 / 5 133 / 5 112 à 6 256 / 5 911 / 5 893. Sur 2 400 événements, 47 doublons écartés, aucun rejet par watermark et 2 353 clés nouvelles. Total observé de 17 684 clés distinctes (tx_id, status).
+- Graphe de 5 222 opérations COMPLETED brutes, 5 705 sommets et 7 042 arêtes. Les 2 859 comptes et 1 312 arêtes P2P donnent les mêmes degrés avec les deux outils. Calcul et mise en cache en 4,42 s avec GraphFrames et 1,594 s avec GraphX sur cet essai unique. Les coûts de préparation et les caches diffèrent.
+- Appareil partagé par 12 comptes (seuil de 5), cycle dirigé de trois comptes et collecteur recevant 77 virements de 30 émetteurs pour 1 106 MAD (seuils de 20 virements et 10 émetteurs). Les trois scénarios injectés sont retrouvés sans autre alerte sur ces trois règles. Le seuil exploratoire de 25 comptes signale aussi la composante de 31 comptes du collecteur. Les quatre signaux recouvrent trois scénarios. L'absence de cas supplémentaire sur ces données ne mesure pas le taux de faux positifs en production.
+- Dans la console MinIO, ouvrir le bucket privé `lake`. Sous `gold/`, consulter `kpi_city_10min/`, `graph_model/`, `graphframes/`, `graphx/` et `graph_analysis/`. Le dernier contient 5 583 lignes dans six partitions par type. Filtrer sur `alerte = true` pour isoler les signaux. Les chaînes et le PageRank sont des indicateurs structurels. Toute qualification de fraude nécessite une analyse complémentaire.
+
+Les captures sont dans `captures/`. La visualisation locale se trouve dans `resultats/partie6/77_collecteur.svg`. Le répertoire `results/` contient les résultats batch du premier jalon.
+
 ## Arrêt et reprise
 ```powershell
 docker compose stop
@@ -88,6 +173,3 @@ docker compose stop
 docker compose start
 ```
 Ne pas utiliser `docker compose down -v` : perte des volumes. Ne pas publier `.env`, les JAR, ou les fichiers synthétiques volumineux. L'accès HTTP local et les credentials de démonstration ne conviennent pas à la production.
-
-## Rendu
-Voir `rapport/SahlPay_Jalon1.pdf` et les captures. Avant dépôt, vérifier les modalités du professeur et ajouter les preuves locales éventuellement manquantes (capture Kafka describe, SparkSession, interface Jupyter, fichier Parquet dans city=Rabat). Les logs textuels disponibles attestent déjà des tests correspondants, sauf l'ouverture navigateur Jupyter non documentée. Le rapport final des six parties reste limité à 10 pages ; condenser le rapport intermédiaire au besoin.

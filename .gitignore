@@ -13,3 +13,15 @@ checkpoints/
 jars/
 
 data/
+
+# Fichiers temporaires Spark
+spark-warehouse/
+metastore_db/
+derby.log
+logs/
+
+# Environnement de développement
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
